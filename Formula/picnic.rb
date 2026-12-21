@@ -1,8 +1,8 @@
 class Picnic < Formula
   desc "Tiny macOS menu bar app for fast screenshots"
   homepage "https://github.com/benithors/picnic"
-  url "https://github.com/benithors/picnic/archive/refs/tags/v0.0.1.tar.gz"
-  sha256 "ef68a0f812b61056149fc28351b87baff3998973013ede5a3a9e790c00b73f2a"
+  url "https://github.com/benithors/picnic/archive/refs/tags/v0.0.2.tar.gz"
+  sha256 "3f460ee80fb269cd3fdb0d67ba78c608941f53d837758d442cc41ec8db3b63f1"
   head "https://github.com/benithors/picnic.git", branch: "main"
 
   depends_on :macos
