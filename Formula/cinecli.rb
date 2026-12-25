@@ -8,10 +8,10 @@ class Cinecli < Formula
   depends_on "go" => :build
 
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w")
+    system "go", "build", *std_go_args(ldflags: "-s -w -X github.com/benithors/cinecli/cmd.Version=#{version}")
   end
 
   test do
-    system "#{bin}/cinecli", "version"
+    assert_equal "cinecli v#{version}", shell_output("#{bin}/cinecli version").strip
   end
 end

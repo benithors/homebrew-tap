@@ -10,10 +10,13 @@ class Picnic < Formula
 
   def install
     system "swift", "build", "--disable-sandbox", "-c", "release"
-    bin.install ".build/release/Picnic" => "picnic"
+    libexec.install ".build/release/Picnic" => "picnic"
+    libexec.install ".build/release/Picnic_ScreenshotAI.bundle"
+    bin.write_exec_script libexec/"picnic"
   end
 
   test do
-    system "#{bin}/picnic", "--help"
+    assert_predicate bin/"picnic", :executable?
+    assert_path_exists libexec/"Picnic_ScreenshotAI.bundle/picniclogo.png"
   end
 end
